@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page with Centered Loader</title>
+    <style>
+        /* Loader container to center on the page */
+        .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white; /* Optional background */
+            z-index: 10;
+        }
+
+        /* Loader animation */
+        .loader {
+            --d: 22px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            color: #25b09b;
+            box-shadow: 
+                calc(1*var(--d))      calc(0*var(--d))     0 0,
+                calc(0.707*var(--d))  calc(0.707*var(--d)) 0 1px,
+                calc(0*var(--d))      calc(1*var(--d))     0 2px,
+                calc(-0.707*var(--d)) calc(0.707*var(--d)) 0 3px,
+                calc(-1*var(--d))     calc(0*var(--d))     0 4px,
+                calc(-0.707*var(--d)) calc(-0.707*var(--d)) 0 5px,
+                calc(0*var(--d))      calc(-1*var(--d))    0 6px;
+            animation: l27 1s infinite steps(8);
+        }
+
+        @keyframes l27 {
+            100% {transform: rotate(1turn)}
+        }
+
+        /* Hide the main content initially */
+        #content {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader container -->
+    <div class="loader-container">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Main content -->
+    <div id="content">
+        <h1>Welcome to My Website</h1>
+        <p>This is the main content that will be shown after the loader disappears.</p>
+    </div>
+
+    <script>
+        // Event listener for when the page fully loads
+        window.addEventListener('load', function() {
+            // Hide the loader container
+            setTimeout(function(){
+                document.querySelector('.loader-container').style.display = 'none';
+            // Display the main content
+            document.getElementById('content').style.display = 'block';
+            },3000);
+    
+        });
+    </script>
+</body>
+</html>
